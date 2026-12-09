@@ -472,6 +472,28 @@ class Plugin:
         self._save_settings()
         return {"ok": True, "lang": lang}
 
+    async def open_url(self, url: str):
+        if not url.startswith(("http://", "https://")):
+            return {"ok": False, "error": "bad_url"}
+
+        def run():
+            target = url
+            if Path("/run/user/1000/gamescope-environment").exists():
+                target = "steam://openurl/" + url
+            try:
+                subprocess.Popen(
+                    ["xdg-open", target],
+                    stdin=subprocess.DEVNULL,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True,
+                )
+                return {"ok": True}
+            except Exception as e:
+                return {"ok": False, "error": str(e)}
+
+        return await asyncio.to_thread(run)
+
     async def panel_opened(self):
         self._last_activity = time.monotonic()
         if self.settings.get("host_mode") == "ondemand" and not self.settings.get("paused"):

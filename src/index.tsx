@@ -28,13 +28,18 @@ import {
   FaClipboard,
   FaFolder,
   FaFolderOpen,
+  FaGithub,
   FaMobileAlt,
   FaPaperPlane,
   FaPlay,
   FaStop,
   FaSyncAlt,
 } from "react-icons/fa";
+import { FaBilibili } from "react-icons/fa6";
 import { detectSystem, onLangChange, setLang, t, type LangChoice } from "./i18n";
+
+const REPO_URL = "https://github.com/MannixWu/Decky-NectarLink";
+const BILI_URL = "https://space.bilibili.com/129385800";
 
 type Res = { ok: boolean; error?: string; [k: string]: any };
 
@@ -96,6 +101,7 @@ const stopService = callable<[], Res>("stop_service");
 const setAutostart = callable<[boolean], Res>("set_autostart");
 const setHostMode = callable<[string], Res>("set_host_mode");
 const setLangChoice = callable<[string], Res>("set_lang");
+const openUrl = callable<[string], Res>("open_url");
 const panelOpened = callable<[], Res>("panel_opened");
 const panelClosed = callable<[], Res>("panel_closed");
 const listDevices = callable<[], { ok: boolean; devices?: Device[]; error?: string }>("list_devices");
@@ -853,6 +859,26 @@ function Content() {
               refreshState();
             }}
           />
+        </PanelSectionRow>
+        <PanelSectionRow>
+          <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
+            <DialogButton
+              style={{ width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }}
+              onClick={() => openUrl(REPO_URL)}
+            >
+              <span title={t("link_github")} style={{ display: "inline-flex" }}>
+                <FaGithub />
+              </span>
+            </DialogButton>
+            <DialogButton
+              style={{ width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }}
+              onClick={() => openUrl(BILI_URL)}
+            >
+              <span title={t("link_bilibili")} style={{ display: "inline-flex" }}>
+                <FaBilibili />
+              </span>
+            </DialogButton>
+          </div>
         </PanelSectionRow>
       </PanelSection>
     </>

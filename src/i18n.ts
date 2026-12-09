@@ -104,6 +104,8 @@ const STR = {
   pairing_btn: { zh: "启动配对界面", en: "Launch pairing UI" },
   pairing_fallback: { zh: "备用：桌面模式运行 ~/homebrew/data/NectarLink/app/AppRun 配对", en: "Fallback: run ~/homebrew/data/NectarLink/app/AppRun in desktop mode to pair" },
   language_title: { zh: "语言", en: "Language" },
+  link_github: { zh: "项目地址", en: "Project repository" },
+  link_bilibili: { zh: "B 站主页", en: "Bilibili page" },
   lang_auto: { zh: "跟随系统", en: "System default" },
   lang_zh: { zh: "中文", en: "中文" },
   lang_en: { zh: "English", en: "English" },
