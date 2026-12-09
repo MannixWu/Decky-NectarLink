@@ -219,6 +219,7 @@ const STR = {
     language_title: { zh: "语言", en: "Language" },
     link_github: { zh: "项目地址", en: "Project repository" },
     link_bilibili: { zh: "B 站主页", en: "Bilibili page" },
+    contact_author: { zh: "联系作者", en: "Contact the author" },
     lang_auto: { zh: "跟随系统", en: "System default" },
     lang_zh: { zh: "中文", en: "中文" },
     lang_en: { zh: "English", en: "English" },
@@ -721,7 +722,7 @@ function Content() {
                                 else
                                     setLang(v);
                                 refreshState();
-                            } }) }), SP_JSX.jsx(DFL.PanelSectionRow, { children: SP_JSX.jsxs("div", { style: { display: "flex", justifyContent: "center", gap: 12 }, children: [SP_JSX.jsx(DFL.DialogButton, { style: { width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }, onClick: () => openExternal(REPO_URL), children: SP_JSX.jsx("span", { title: t("link_github"), style: { display: "inline-flex" }, children: SP_JSX.jsx(FaGithub, {}) }) }), SP_JSX.jsx(DFL.DialogButton, { style: { width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }, onClick: () => openExternal(BILI_URL), children: SP_JSX.jsx("span", { title: t("link_bilibili"), style: { display: "inline-flex" }, children: SP_JSX.jsx(FaBilibili, {}) }) })] }) })] })] }));
+                            } }) }), SP_JSX.jsx(DFL.PanelSectionRow, { children: SP_JSX.jsxs("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }, children: [SP_JSX.jsx("div", { style: { fontSize: 12, opacity: 0.7 }, children: t("contact_author") }), SP_JSX.jsxs("div", { style: { display: "flex", gap: 12 }, children: [SP_JSX.jsx(DFL.DialogButton, { style: { width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }, onClick: () => openExternal(REPO_URL), children: SP_JSX.jsx("span", { title: t("link_github"), style: { display: "inline-flex" }, children: SP_JSX.jsx(FaGithub, {}) }) }), SP_JSX.jsx(DFL.DialogButton, { style: { width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }, onClick: () => openExternal(BILI_URL), children: SP_JSX.jsx("span", { title: t("link_bilibili"), style: { display: "inline-flex" }, children: SP_JSX.jsx(FaBilibili, {}) }) })] })] }) })] })] }));
 }
 var index = definePlugin(() => {
     return {

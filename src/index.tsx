@@ -871,7 +871,9 @@ function Content() {
           />
         </PanelSectionRow>
         <PanelSectionRow>
-          <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+            <div style={{ fontSize: 12, opacity: 0.7 }}>{t("contact_author")}</div>
+            <div style={{ display: "flex", gap: 12 }}>
             <DialogButton
               style={{ width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }}
               onClick={() => openExternal(REPO_URL)}
@@ -888,6 +890,7 @@ function Content() {
                 <FaBilibili />
               </span>
             </DialogButton>
+            </div>
           </div>
         </PanelSectionRow>
       </PanelSection>

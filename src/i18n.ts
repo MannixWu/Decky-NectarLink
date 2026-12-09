@@ -106,6 +106,7 @@ const STR = {
   language_title: { zh: "语言", en: "Language" },
   link_github: { zh: "项目地址", en: "Project repository" },
   link_bilibili: { zh: "B 站主页", en: "Bilibili page" },
+  contact_author: { zh: "联系作者", en: "Contact the author" },
   lang_auto: { zh: "跟随系统", en: "System default" },
   lang_zh: { zh: "中文", en: "中文" },
   lang_en: { zh: "English", en: "English" },
