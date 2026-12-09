@@ -1,0 +1,11 @@
+{
+  "name": "NectarLink",
+  "author": "local",
+  "flags": [],
+  "api_version": 1,
+  "publish": {
+    "tags": ["nectarlink", "phone", "transfer"],
+    "description": "NectarLink companion: phone pairing status, file/text send and recent transfers in the Quick Access Menu.",
+    "image": ""
+  }
+}
