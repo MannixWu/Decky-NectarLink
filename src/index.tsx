@@ -466,6 +466,16 @@ async function launchFolderUI() {
   }
 }
 
+async function openExternal(url: string) {
+  const SC = (window as any).SteamClient;
+  if (SC?.URL?.ExecuteSteamURL) {
+    SC.URL.ExecuteSteamURL("steam://openurl/" + url);
+    return;
+  }
+  const r = await openUrl(url);
+  if (!r.ok) toast(t("cannot_launch"), errText(r));
+}
+
 function Content() {
   const visible = useQuickAccessVisible();
   const [state, setState] = useState<State | null>(null);
@@ -864,7 +874,7 @@ function Content() {
           <div style={{ display: "flex", justifyContent: "center", gap: 12 }}>
             <DialogButton
               style={{ width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }}
-              onClick={() => openUrl(REPO_URL)}
+              onClick={() => openExternal(REPO_URL)}
             >
               <span title={t("link_github")} style={{ display: "inline-flex" }}>
                 <FaGithub />
@@ -872,7 +882,7 @@ function Content() {
             </DialogButton>
             <DialogButton
               style={{ width: 34, minWidth: 34, padding: "6px 0", justifyContent: "center" }}
-              onClick={() => openUrl(BILI_URL)}
+              onClick={() => openExternal(BILI_URL)}
             >
               <span title={t("link_bilibili")} style={{ display: "inline-flex" }}>
                 <FaBilibili />
