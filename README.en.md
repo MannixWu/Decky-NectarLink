@@ -46,6 +46,12 @@ npm run build      # tsc --noEmit && rollup -c
 
 Bundle `dist/index.js` together with `main.py`, `plugin.json`, etc. into `decky-nectarlink.zip` — that is the installable plugin package.
 
+## Tested devices
+
+- Steam Deck (SteamOS 3 holo, both game mode and desktop mode)
+- Redmi K60 Ultra (Android, NectarLink phone client)
+- Windows PC (NectarLink desktop client, LAN link)
+
 ## Links
 
 - Upstream NectarLink: <https://github.com/thtbee/nectarlink>

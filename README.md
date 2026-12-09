@@ -46,6 +46,12 @@ npm run build      # tsc --noEmit && rollup -c
 
 产物 `dist/index.js` 与 `main.py`、`plugin.json` 等打包为 `decky-nectarlink.zip` 即为可安装插件包。
 
+## 测试设备
+
+- Steam Deck（SteamOS 3 holo，游戏模式与桌面模式均测）
+- Redmi K60 Ultra（Android，NectarLink 手机端）
+- Windows PC（NectarLink 桌面端，局域网连接）
+
 ## 链接
 
 - NectarLink 原项目 / Upstream: <https://github.com/thtbee/nectarlink>
